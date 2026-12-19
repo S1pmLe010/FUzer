@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #090B0A;
+  --color-surface: #111512;
+  --color-surface-elevated: #161B18;
+  --color-emerald: #087F5B;
+  --color-emerald-hover: #0A966C;
+  --color-gold: #D4AF62;
+  --color-gold-muted: #B6934B;
+  --color-ivory: #F5F5F0;
+  --color-muted: #969C96;
+  --color-border: #252B27;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #090B0A;
+    color: #F5F5F0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #090B0A;
+    color: #F5F5F0;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #D4AF62;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090B0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252B27;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38413B;
+}
+
+/* Subtle luxury reveal animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Design System Reusable Tokens */
+.fuzer-container {
+  width: 100%;
+  max-width: 1380px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .fuzer-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fuzer-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #087F5B;
+  color: #F5F5F0;
+  border: 1px solid #087F5B;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 150ms ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #0A966C;
+  border-color: #0A966C;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #D4AF62;
+  color: #090B0A;
+  border: 1px solid #D4AF62;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 150ms ease;
+  cursor: pointer;
+}
+
+.btn-gold:hover:not(:disabled) {
+  background-color: #DFBE78;
+  border-color: #DFBE78;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: #F5F5F0;
+  border: 1px solid #252B27;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+  cursor: pointer;
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: #D4AF62;
+  color: #D4AF62;
+  background-color: rgba(212, 175, 98, 0.05);
+}
+
+.fuzer-input {
+  width: 100%;
+  background-color: #111512;
+  border: 1px solid #252B27;
+  color: #F5F5F0;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.fuzer-input::placeholder {
+  color: #969C96;
+}
+
+.fuzer-input:focus {
+  outline: none;
+  border-color: #D4AF62;
+  box-shadow: 0 0 0 1px rgba(212, 175, 98, 0.25);
+}
+
+.fuzer-card {
+  background-color: #111512;
+  border: 1px solid #252B27;
+  transition: border-color 250ms ease, transform 250ms ease;
+}
+
+.fuzer-card:hover {
+  border-color: #36403A;
+}
